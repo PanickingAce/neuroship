@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuroship - tools i built because my brain needed them</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            line-height: 1.7;
+            color: #4a4a4a;
+            background: #f8f7f4;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 60px 0 50px;
+            background: #ffffff;
+            border-radius: 20px;
+            margin-bottom: 50px;
+            border: 1px solid #e8e6e2;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: 'Nunito', sans-serif;
+            font-size: 3rem;
+            font-weight: 400;
+            color: #5a5a5a;
+            margin-bottom: 15px;
+            letter-spacing: -0.02em;
+        }
+
+        .tagline {
+            font-size: 1.25rem;
+            color: #6b6b6b;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .personal-note {
+            font-size: 1.1rem;
+            color: #7a7a7a;
+            max-width: 500px;
+            margin: 0 auto;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 35px;
+            padding-bottom: 60px;
+        }
+
+        .app-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid #e8e6e2;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .app-card:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-color: #d8d5d0;
+        }
+
+        .app-icon {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 25px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            color: white;
+            transition: opacity 0.3s ease;
+        }
+
+        .app-card:nth-child(1) .app-icon { background: #d6e5d8; }
+        .app-card:nth-child(2) .app-icon { background: #e8cfcf; }
+        .app-card:nth-child(3) .app-icon { background: #f4ede4; }
+        .app-card:nth-child(4) .app-icon { background: #d5e8f0; }
+
+        .app-card:hover .app-icon {
+            opacity: 0.9;
+        }
+
+        .app-name {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: #4a4a4a;
+            margin-bottom: 18px;
+        }
+
+        .app-description {
+            font-size: 1.15rem;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.65;
+        }
+
+        .app-emotion {
+            font-size: 1rem;
+            color: #8a8a8a;
+            margin-bottom: 30px;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .feature {
+            background: #f0f0ed;
+            color: #6b6b6b;
+            padding: 8px 16px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .gumroad-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8e6e2;
+            color: #5a5a5a;
+            padding: 14px 28px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            border: 1px solid #d8d5d0;
+            transition: all 0.3s ease;
+        }
+
+        .gumroad-btn:hover {
+            background: #e0ded9;
+            color: #4a4a4a;
+            border-color: #c8c5c0;
+            transform: translateY(-1px);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #8a8a8a;
+            font-size: 0.95rem;
+            border-top: 1px solid #e8e6e2;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .logo { font-size: 2.4rem; }
+            .apps-grid { grid-template-columns: 1fr; gap: 30px; }
+            .app-card { padding: 35px 25px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; animation: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">Neuroship</h1>
+            <p class="tagline">i created these tools because my brain needed them first</p>
+            <p class="personal-note">"these aren't productivity apps. they're what i wish existed on my hardest days."</p>
+        </header>
+
+        <main class="apps-grid" id="appsGrid"></main>
+
+        <footer class="footer">
+            <p>🧠 made quietly, for quiet days</p>
+        </footer>
+    </div>
+
+    <script>
+        // Backend config - completely invisible
+        const NEUROSHIP_TOOLS = [
+            {
+                name: "SafePlate",
+                icon: "fas fa-utensils",
+                description: "some days deciding what to eat feels impossible.",
+                emotion: "for when food choices overwhelm",
+                feelings: ["no decisions", "gentle options", "low effort"],
+                link: "https://panickingwithgrace.gumroad.com/l/ydbfxo"  // REPLACE
+            },
+            {
+                name: "NeuroPlanner",
+                icon: "fas fa-calendar-day",
+                description: "regular planners made me panic more than they helped.",
+                emotion: "for days when structure feels heavy",
+                feelings: ["no pressure", "slow pace", "forgiving"],
+                link: "https://panickingwithgrace.gumroad.com/l/ltwbu"  // REPLACE
+            },
+            {
+                name: "SoftColors",
+                icon: "fas fa-palette",
+                description: "i needed colors that didn't hurt to look at.",
+                emotion: "for when everything feels too bright",
+                feelings: ["eye safe", "calming", "gentle"],
+                link: "https://panickingwithgrace.gumroad.com/l/lhzau"  // REPLACE
+            },
+
+	    {
+    		name: "OneStep",
+    		icon: "fas fa-step-forward",
+    		description: "some days i couldn't pick one thing to do.",
+    		emotion: "for when everything feels like too much",
+    		feelings: ["one at a time", "no pressure", "gentle reminders"],
+    		link: "https://panickingwithgrace.gumroad.com/l/djlzpj"  // ₹149
+	    }
+
+        ];
+
+        function renderTools() {
+            const grid = document.getElementById('appsGrid');
+            grid.innerHTML = NEUROSHIP_TOOLS.map(tool => `
+                <div class="app-card">
+                    <div class="app-icon">
+                        <i class="${tool.icon}"></i>
+                    </div>
+                    <h2 class="app-name">${tool.name}</h2>
+                    <p class="app-description">${tool.description}</p>
+                    <p class="app-emotion">${tool.emotion}</p>
+                    <div class="features">
+                        ${tool.feelings.map(f => `<span class="feature">${f}</span>`).join('')}
+                    </div>
+                    <a href="${tool.link}" class="gumroad-btn" target="_blank" rel="noopener">
+                        <i class="fas fa-arrow-right"></i>
+                        try ${tool.name.toLowerCase()}
+                    </a>
+                </div>
+            `).join('');
+        }
+
+        renderTools();
+    </script>
+</body>
+</html>
